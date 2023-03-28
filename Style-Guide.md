@@ -3,25 +3,23 @@
 Valid:
 ```swift
 import UIKit
-import WishlistBannerInterface
 
-final class BagViewController: UIViewController, BagDisplay {
+final class HomeScreenViewController: UIViewController{
 ```
 
 Invalid:
 ```swift
 //
-//  BagViewController.swift
-//  BagModule
+//  HomeScreenViewController.swift
+//  HomeModule
 //
 //  Created by Developer W on 14/01/2022.
-//  Copyright © 2022 Farfetch. All rights reserved.
+//  Copyright © 2022 Bliss Applications. All rights reserved.
 //
 
 import UIKit
-import WishlistBannerInterface
 
-final class BagViewController: UIViewController, BagDisplay {
+final class HomeScreenViewController: UIViewController {
 
 ```
 
