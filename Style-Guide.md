@@ -58,7 +58,8 @@ Valid:
 func doSomething() {
     delegate?.isLoading = true
     
-    api.request { result in
+    api.request { [weak self] result in
+        guard let self = self else { return }
         self.delegate?.isLoading = true
     }
 }
@@ -69,7 +70,8 @@ Invalid:
 func doSomething() {
     self.delegate?.isLoading = true
     
-    self.api.request { result in
+    self.api.request { [weak self] result in
+        guard let self = self else { return }
         self.delegate?.isLoading = true
     }
 }
@@ -425,4 +427,20 @@ Invalid:
 "StringKey.Title" = "Title";
 
 StringKey.title.uppercased()
+```
+## if-nested, Avoid
+unless needed
+
+Valid:
+```swift
+if something { return }
+if something { return }
+```
+
+Invalid:
+```swift
+if something {
+ if something {
+  }
+}
 ```
